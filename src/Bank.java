@@ -17,10 +17,10 @@ public class Bank implements ActionListener {
 
     JPanel panel = new JPanel(new GridLayout(1, 4));
 
-    JLabel DPimg = new JLabel(st.resizeimg("D:\\github\\Bank_Situation\\src\\bankimg\\DP.jpg", 300, 500));
-    JLabel Aimg = new JLabel(st.resizeimg("D:\\github\\Bank_Situation\\src\\bankimg\\A.jpg", 300, 500));
-    JLabel Fimg = new JLabel(st.resizeimg("D:\\github\\Bank_Situation\\src\\bankimg\\F.jpg", 300, 500));
-    JLabel customerimg = new JLabel(st.resizeimg("D:\\github\\Bank_Situation\\src\\bankimg\\customer.jpg", 500, 500));
+    JLabel DPimg = new JLabel(st.resizeimg("src/bankimg/DP.jpg", 300, 500));
+    JLabel Aimg = new JLabel(st.resizeimg("src/bankimg/A.jpg", 300, 500));
+    JLabel Fimg = new JLabel(st.resizeimg("src/bankimg/F.jpg", 300, 500));
+    JLabel customerimg = new JLabel(st.resizeimg("src/bankimg/customer.jpg", 500, 500));
 
     JPanel DPunderpanel = new JPanel(new GridLayout(2,1));
     JPanel Aunderpanel = new JPanel(new GridLayout(2,1));
@@ -36,9 +36,9 @@ public class Bank implements ActionListener {
     JLabel Alabel = new JLabel("Please select an option from the menu");
     JLabel Flabel = new JLabel("Thank you for using our services");
 
-    JButton DPbutton = new JButton("Deposit/withdraw");
-    JButton Abutton = new JButton("Account");
-    JButton Fbutton = new JButton("finance");
+    JButton DPbutton = new JButton("none");
+    JButton Abutton = new JButton("none");
+    JButton Fbutton = new JButton("none");
     JButton cusbuttons = new JButton("Submit");
 
     String[] options = {"Deposit/withdraw", "Account", "finance"};
@@ -167,9 +167,8 @@ public class Bank implements ActionListener {
             st.formatlabel(DPlabel, DPpanel, DPunderpanel, DPimg, DPbutton);
             DPbutton.addActionListener(this);
         } else {
-            DPpanel.removeAll();
-            DPpanel.add(DPimg, BorderLayout.NORTH);
-            DPpanel.add(DPlabel);
+            DPbutton = new JButton("none");
+            st.empty_customer(DPpanel, DPimg, DPlabel, DPunderpanel, DPbutton);
         }
 
         if (!sc.isAEmpty()) {
@@ -183,9 +182,8 @@ public class Bank implements ActionListener {
             st.formatlabel(Alabel, Apanel, Aunderpanel, Aimg, Abutton);
             Abutton.addActionListener(this);
         } else {
-            Apanel.removeAll();
-            Apanel.add(Aimg, BorderLayout.NORTH);
-            Apanel.add(Alabel);
+            Abutton = new JButton("none");
+            st.empty_customer(Apanel, Aimg, Alabel, Aunderpanel, Abutton);
         }
 
         if (!sc.isFEmpty()) {
@@ -196,12 +194,11 @@ public class Bank implements ActionListener {
                 Fbutton = new JButton("cancel finance");
                 st.cancel_button(Fbutton);
             }
-            st.formatlabel(Flabel, Fpanel, Aunderpanel, Fimg, Fbutton);
+            st.formatlabel(Flabel, Fpanel, Funderpanel, Fimg, Fbutton);
             Fbutton.addActionListener(this);
         } else {
-            Fpanel.removeAll();
-            Fpanel.add(Fimg, BorderLayout.NORTH);
-            Fpanel.add(Flabel);
+            Fbutton = new JButton("none");
+            st.empty_customer(Fpanel, Fimg, Flabel, Funderpanel, Fbutton);
         }
 
     }

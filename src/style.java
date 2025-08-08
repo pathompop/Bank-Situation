@@ -1,5 +1,6 @@
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
 import javax.swing.ImageIcon;
@@ -51,5 +52,15 @@ public class style {
         button.setForeground(Color.white);
         button.setFont(new Font("Arial", Font.PLAIN, 18));
         button.setFocusPainted(false);
+    }
+
+    public void empty_customer(JPanel panel, JLabel img, JLabel label, JPanel underpanel, JButton button) {
+        panel.removeAll();
+        underpanel.removeAll();
+        underpanel.add(label);
+        empty_button(button);
+        underpanel.add(button);
+        panel.add(img, BorderLayout.SOUTH);
+        panel.add(underpanel);
     }
 }
